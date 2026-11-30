@@ -1,0 +1,23 @@
+# Dependencies
+**/node_modules/
+node_modules/
+
+# Production builds
+**/dist/
+dist/
+
+# Archives & Temporary files
+*.zip
+*.tar.gz
+*.7z
+.git_sub/
+**/.git_sub/
+
+# Operating System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment variables
+*.local
+.env
