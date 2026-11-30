@@ -1,30 +1,63 @@
-# Milestone M0: Problem Statement & Team Kick-off
+# Problem Statement: Hệ Thống Quản Lý Lỗi & Tính Năng Nhóm Sinh Viên (Student Team Issue & Feature Tracker)
 
-## 1. Thông tin nhóm & Đề tài
-- **Tên nhóm:** AISD DevTeam
-- **Môn học:** AI-Assisted Software Development (AISD)
-- **Thành viên:**
-  - Võ Chiếu Quân (Product / Tech Lead)
-  - Ngô Sỹ Gia (QA / Reviewer)
-- **Đề tài:** Nền tảng Điều phối & Quản lý Nhiệm vụ Nhóm Sinh viên Tích hợp AI (AI-Powered Student Project & Issue Tracker)
+- **Môn học**: Kiến trúc & Thiết kế Phần mềm (AISD) / Đồ án Công nghệ phần mềm (Capstone Project)
+- **Sinh viên thực hiện**: Ngô Sỹ Gia
+- **Giai đoạn**: M0 - Xác định bài toán & Khảo sát nghiệp vụ
 
 ---
 
-## 2. Người dùng mục tiêu (Target Users)
-Sinh viên đại học năm 3, năm 4 chuyên ngành Công nghệ Thông tin, Kỹ thuật Phần mềm đang thực hiện các đồ án môn học lớn (Bài tập lớn, Đồ án chuyên ngành, Khóa luận tốt nghiệp) theo nhóm từ 3 đến 5 người.
+## 1. Bối cảnh thực tế (Context)
+Trong các học phần chuyên ngành Công nghệ thông tin như Phát triển Ứng dụng Web, Công nghệ phần mềm (SWE) và Đồ án tốt nghiệp (Capstone Project), sinh viên thường phải làm việc theo nhóm từ 4 đến 6 người trong khoảng thời gian từ 10 đến 15 tuần. 
+
+Do thói quen sinh hoạt và học tập, phần lớn các nhóm sinh viên lựa chọn các kênh nhắn tin tức thời phổ biến như **Zalo, Facebook Messenger hoặc Discord** làm kênh trao đổi và điều phối công việc chính. Mặc dù các công cụ này rất tiện lợi cho việc trò chuyện thông thường, nhưng khi áp dụng vào việc quản lý quy trình kỹ thuật phần mềm (Agile/Scrum), chúng bộc lộ những hạn chế vô cùng nghiêm trọng.
 
 ---
 
-## 3. Nỗi đau thực tế cụ thể (Pain Point)
-1. **Trôi tin nhắn & Thất lạc yêu cầu:** Các nhóm sinh viên thường trao đổi bài tập qua các kênh chat thông thường (Zalo, Facebook Messenger). Các yêu cầu sửa lỗi, tính năng mới và deadline thảo luận thường bị trôi nhanh chóng, không có hệ thống lưu vết hay phân loại độ ưu tiên.
-2. **Thiếu liên kết giữa Task và Source Code:** Sinh viên cập nhật tiến độ thủ công, không có cơ chế tự động liên kết các commit hoặc Pull Request trên GitHub với từng task, dẫn đến tình trạng "báo cáo đã xong nhưng code chưa merge".
-3. **Phân chia khối lượng công việc không minh bạch:** Cuối kỳ thường xảy ra mâu thuẫn nội bộ khi đánh giá điểm thành viên (Peer Review) do thiếu báo cáo chi tiết về số lượng task thực tế và mức độ đóng góp của từng người.
+## 2. Nỗi đau thực tế (Core Pain Points)
+
+### 2.1. Trôi tin nhắn và thất lạc yêu cầu (Information Fragmentation & Message Drift)
+- Mọi yêu cầu tính năng, báo lỗi (bug report), và liên kết tài liệu thiết kế (Figma, Swagger API, Google Docs) đều được ném vào một hoặc hai group chat chung.
+- Sau một buổi tối thảo luận hoặc vài chục tin nhắn phiếm, các thông tin chỉ định việc quan trọng bị đẩy lên trên và hoàn toàn bị trôi. Sinh viên thường xuyên hỏi lại: *"Hôm trước thống nhất ai làm API này?", "Cái bug nút thanh toán ai nhận chưa?"*.
+
+### 2.2. Mất đồng bộ về tiến độ thực tế (Lack of Transparency & Status Drift)
+- Không có một bảng điều khiển tập trung thể hiện ai đang làm gì (Work in Progress), task nào đang bị nghẽn (Blocker), và task nào đã hoàn thành để chuyển giao cho Tester.
+- Trưởng nhóm (Leader) phải liên tục nhắn tin hỏi từng thành viên về tiến độ, tạo cảm giác áp lực (micromanagement) nhưng vẫn không nắm bắt được bức tranh tổng thể.
+- Hiện tượng "cháy deadline": Đến trước buổi Sprint Review hoặc demo với Giảng viên hướng dẫn 1-2 ngày, nhóm mới tá hỏa phát hiện ra các task phụ thuộc nhau (dependencies) vẫn chưa xong.
+
+### 2.3. Đứt gãy kết nối giữa Quản lý Task và Mã nguồn (Disconnect Between Tasks and Git Commits)
+- Thành viên commit mã nguồn lên GitHub/GitLab mà không liên kết với bất kỳ mã định danh công việc (Issue ID) nào.
+- Khi xuất hiện xung đột mã nguồn (merge conflict) hoặc lỗi phát sinh trên môi trường staging, không ai truy vết được commit nào gây ra lỗi và tính năng đó do ai chịu trách nhiệm triển khai.
+
+### 2.4. Khó khăn trong việc đánh giá công bằng đóng góp của thành viên (Evaluation Inequality)
+- Cuối kỳ, giảng viên yêu cầu báo cáo phần trăm đóng góp của từng sinh viên. Các nhóm thường rơi vào tranh cãi hoặc đánh giá cảm tính do không có lịch sử ghi nhận dữ liệu công việc cụ thể, minh bạch.
 
 ---
 
-## 4. Giải pháp đề xuất
-Xây dựng nền tảng quản lý công việc tinh gọn (Kanban board) kết hợp tự động hóa qua AI:
-- Bảng Kanban trực quan với 3 trạng thái chuẩn (To do, Doing, Done).
-- Gắn thẻ định danh cho từng task (`#task-id`) tự động đồng bộ qua Git Webhook / GitHub Actions.
-- Tự động cảnh báo task trễ hạn hoặc xung đột phân công thông qua AI Assistant.
-- Báo cáo số liệu đóng góp minh bạch hỗ trợ đánh giá công bằng vào cuối đồ án.
+## 3. Giải pháp đề xuất (Proposed Solution)
+
+Phát triển hệ thống **Student Issue & Feature Tracker (SIFT)** – Nền tảng quản lý công việc và vòng đời phát triển phần mềm tinh gọn, tối ưu riêng cho đặc thù sinh viên đại học:
+
+### 3.1. Bảng Kanban tương tác trực quan theo Sprint
+- Trực quan hóa toàn bộ luồng công việc qua các cột: **Backlog -> To do -> In Progress -> Code Review -> Done**.
+- Thẻ công việc (Task Card) bắt buộc chứa: Tiêu đề rõ ràng, mô tả chấp nhận (Acceptance Criteria), người chịu trách nhiệm (Assignee), độ ưu tiên (Priority), và ngày hạn định (Due Date).
+
+### 3.2. Tích hợp liên kết Git Webhook tự động
+- Tích hợp nhẹ nhàng với GitHub/GitLab repository của nhóm.
+- Khi thành viên tạo branch hoặc commit chứa cú pháp `#issue-id` (ví dụ: `fix: resolve auth token refresh #TASK-102`), hệ thống tự động:
+  - Chuyển trạng thái task sang **In Progress** hoặc **In Review**.
+  - Đính kèm link commit và pull request vào thẻ công việc tương ứng.
+
+### 3.3. Thông báo tập trung (Centralized Notification Hub)
+- Tích hợp thông báo ngắn gọn về kênh Zalo/Discord thông qua Webhook Bot khi: Có task mới được giao, task bị trễ hạn, hoặc có pull request cần review gấp.
+- Loại bỏ hoàn toàn việc chat thủ công để nhắc việc.
+
+### 3.4. Báo cáo & Thống kê đóng góp minh bạch (Agile Metrics)
+- Biểu đồ Burndown Chart đơn giản phản ánh tiến độ hoàn thành sprint.
+- Bảng tổng kết số lượng task, bug đã xử lý của từng thành viên, làm căn cứ minh bạch cho buổi đánh giá cuối môn học.
+
+---
+
+## 4. Mục tiêu và Giá trị mang lại (Expected Outcomes)
+- **Giảm 80% thời gian trao đổi vụn vặt** về việc hỏi thăm trạng thái task trên group chat.
+- **Loại bỏ 100% tình trạng bỏ quên task** hoặc làm trùng lặp chức năng giữa các thành viên.
+- **Tăng tính kỷ luật và tính chuyên nghiệp** trong kỹ năng làm việc nhóm, chuẩn bị hành trang thực tế cho sinh viên trước khi bước vào môi trường doanh nghiệp.

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Agile Board - Vague Edition</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="light-mode">
+  <div class="app-layout">
+    <!-- Header with statistics and controls -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-mark">⚡</div>
+        <div class="brand-text">
+          <h1>AgileTeam Board</h1>
+          <span class="version-tag">Vague AI Generation</span>
+        </div>
+      </div>
+
+      <!-- Live statistics widget -->
+      <div class="stats-card">
+        <div class="stat-item">
+          <span class="stat-number" id="statTotal">0</span>
+          <span class="stat-label">Tổng tasks</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number" id="statDone">0</span>
+          <span class="stat-label">Đã xong</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-progress-wrap">
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressBar" style="width: 0%;"></div>
+          </div>
+          <span class="progress-text" id="progressPercent">0%</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="soundToggleBtn" class="action-btn" title="Bật/Tắt âm thanh thông báo">
+          🔊 Âm thanh: Bật
+        </button>
+        <button id="themeToggleBtn" class="action-btn" title="Chuyển chế độ Sáng/Tối">
+          🌙 Chế độ tối
+        </button>
+      </div>
+    </header>
+
+    <!-- Toolbar: Search, Filters, New Task Form -->
+    <section class="toolbar-section">
+      <div class="search-filter-box">
+        <input type="text" id="searchInput" placeholder="🔍 Tìm kiếm task theo tên hoặc người làm..." />
+        <select id="tagFilter">
+          <option value="all">Tất cả nhãn (Tags)</option>
+          <option value="frontend">🎨 Frontend</option>
+          <option value="backend">⚙️ Backend</option>
+          <option value="database">🗄️ Database</option>
+          <option value="urgent">🔥 Gấp / Bug</option>
+        </select>
+      </div>
+
+      <form id="createTaskForm" class="create-task-form">
+        <input type="text" id="taskTitleInput" placeholder="Nhập tên công việc mới..." required />
+        <input type="text" id="taskAssigneeInput" placeholder="Người phụ trách..." />
+        <select id="taskTagSelect">
+          <option value="frontend">Frontend</option>
+          <option value="backend">Backend</option>
+          <option value="database">Database</option>
+          <option value="urgent">Gấp / Bug</option>
+        </select>
+        <button type="submit" class="btn-create">+ Thêm Task</button>
+      </form>
+    </section>
+
+    <!-- Board Columns -->
+    <main class="board-grid">
+      <!-- To Do -->
+      <section class="kanban-column col-todo" data-status="todo">
+        <div class="column-header">
+          <div class="col-title-group">
+            <span class="status-indicator dot-todo"></span>
+            <h2>Cần Làm (To Do)</h2>
+          </div>
+          <span class="count-pill" id="badge-todo">0</span>
+        </div>
+        <div class="cards-list" id="list-todo"></div>
+      </section>
+
+      <!-- Doing -->
+      <section class="kanban-column col-doing" data-status="doing">
+        <div class="column-header">
+          <div class="col-title-group">
+            <span class="status-indicator dot-doing"></span>
+            <h2>Đang Làm (In Progress)</h2>
+          </div>
+          <span class="count-pill" id="badge-doing">0</span>
+        </div>
+        <div class="cards-list" id="list-doing"></div>
+      </section>
+
+      <!-- Done -->
+      <section class="kanban-column col-done" data-status="done">
+        <div class="column-header">
+          <div class="col-title-group">
+            <span class="status-indicator dot-done"></span>
+            <h2>Hoàn Thành (Done)</h2>
+          </div>
+          <span class="count-pill" id="badge-done">0</span>
+        </div>
+        <div class="cards-list" id="list-done"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Sinh viên thực hiện: <strong>Ngô Sỹ Gia</strong> &bull; Bài tập Lab 01 (Vague Prompt Version: Vanilla JS + Web Audio API + Realtime Search + Tag Badges)</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

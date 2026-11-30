@@ -4,6 +4,6 @@ export interface Task {
   id: string;
   title: string;
   assignee?: string;
-  createdAt: string; // ISO string
+  createdAt: string;
   status: TaskStatus;
 }
