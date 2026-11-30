@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Task Board - Vague Edition</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="light-theme">
+  <div class="app-container">
+    <header class="header">
+      <div class="header-left">
+        <i class="fa-solid fa-list-check logo-icon"></i>
+        <h1>TaskFlow Master Pro</h1>
+        <span class="badge">Vague Prompt AI</span>
+      </div>
+      <div class="header-right">
+        <div class="filter-group">
+          <label for="priorityFilter"><i class="fa-solid fa-filter"></i> Lọc Priority:</label>
+          <select id="priorityFilter">
+            <option value="all">Tất cả</option>
+            <option value="high">High 🔥</option>
+            <option value="medium">Medium ⚡</option>
+            <option value="low">Low ☕</option>
+          </select>
+        </div>
+        <button id="themeToggleBtn" class="theme-toggle-btn" title="Chuyển đổi giao diện Sáng/Tối">
+          <i class="fa-solid fa-moon"></i> Dark Mode
+        </button>
+      </div>
+    </header>
+
+    <section class="task-form-section">
+      <form id="taskForm">
+        <div class="input-row">
+          <input type="text" id="taskTitle" placeholder="Tên công việc cần làm..." required>
+          <input type="text" id="taskAssignee" placeholder="Người thực hiện (Assignee)...">
+          <select id="taskPriority">
+            <option value="low">Low Priority</option>
+            <option value="medium" selected>Medium Priority</option>
+            <option value="high">High Priority 🔥</option>
+          </select>
+          <button type="submit" class="btn-primary">
+            <i class="fa-solid fa-plus"></i> Thêm Task
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <main class="board-container">
+      <!-- Cột To Do -->
+      <div class="board-column" data-status="todo">
+        <div class="column-header todo-header">
+          <div class="col-title">
+            <i class="fa-solid fa-circle-dot"></i>
+            <h2>To Do</h2>
+          </div>
+          <span class="task-count" id="count-todo">0</span>
+        </div>
+        <div class="cards-container" id="cards-todo"></div>
+      </div>
+
+      <!-- Cột Doing -->
+      <div class="board-column" data-status="doing">
+        <div class="column-header doing-header">
+          <div class="col-title">
+            <i class="fa-solid fa-spinner fa-spin-pulse"></i>
+            <h2>In Progress</h2>
+          </div>
+          <span class="task-count" id="count-doing">0</span>
+        </div>
+        <div class="cards-container" id="cards-doing"></div>
+      </div>
+
+      <!-- Cột Done -->
+      <div class="board-column" data-status="done">
+        <div class="column-header done-header">
+          <div class="col-title">
+            <i class="fa-solid fa-circle-check"></i>
+            <h2>Completed</h2>
+          </div>
+          <span class="task-count" id="count-done">0</span>
+        </div>
+        <div class="cards-container" id="cards-done"></div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Project demo tạo bởi Vague Prompt: Tự động tích hợp Dark Mode, Drag & Drop HTML5 API, Priority Tags, Animation.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

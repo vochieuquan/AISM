@@ -1,30 +1,29 @@
-# Milestone M0: Problem Statement & Team Kick-off
+# Mô tả bài toán dự án (Problem Statement) - Milestone M0
 
-## 1. Thông tin nhóm & Đề tài
-- **Tên nhóm:** AISD DevTeam
-- **Môn học:** AI-Assisted Software Development (AISD)
-- **Thành viên:**
-  - Võ Chiếu Quân (Product / Tech Lead)
-  - Ngô Sỹ Gia (QA / Reviewer)
-- **Đề tài:** Nền tảng Điều phối & Quản lý Nhiệm vụ Nhóm Sinh viên Tích hợp AI (AI-Powered Student Project & Issue Tracker)
+## Thông tin sinh viên & Đề tài
+- **Họ và tên sinh viên:** Võ Chiếu Quân
+- **Đề tài dự án:** Nền tảng Điều phối & Tự động hóa Quy trình Kiểm thử Phần mềm Thông minh (AI-Powered QA Orchestration Platform)
 
 ---
 
-## 2. Người dùng mục tiêu (Target Users)
-Sinh viên đại học năm 3, năm 4 chuyên ngành Công nghệ Thông tin, Kỹ thuật Phần mềm đang thực hiện các đồ án môn học lớn (Bài tập lớn, Đồ án chuyên ngành, Khóa luận tốt nghiệp) theo nhóm từ 3 đến 5 người.
+## 1. Người dùng cụ thể (Target Users)
+Nền tảng hướng đến:
+1. **QA Lead / QA Manager:** Người chịu trách nhiệm thiết kế kế hoạch kiểm thử (Test Plan), phân bổ tài nguyên và theo dõi tiến độ release sản phẩm.
+2. **Software Engineers & Automation Testers:** Các lập trình viên và kiểm thử viên cần chạy regression test, viết integration test và phân tích lỗi sau mỗi đợt CI/CD build.
+3. **Product Owner / Engineering Manager:** Người cần cái nhìn tổng quan về chất lượng sản phẩm (Quality Metrics, Bug Density, Flaky Test Ratio) theo thời gian thực để ra quyết định triển khai (Go/No-Go release).
 
 ---
 
-## 3. Nỗi đau thực tế cụ thể (Pain Point)
-1. **Trôi tin nhắn & Thất lạc yêu cầu:** Các nhóm sinh viên thường trao đổi bài tập qua các kênh chat thông thường (Zalo, Facebook Messenger). Các yêu cầu sửa lỗi, tính năng mới và deadline thảo luận thường bị trôi nhanh chóng, không có hệ thống lưu vết hay phân loại độ ưu tiên.
-2. **Thiếu liên kết giữa Task và Source Code:** Sinh viên cập nhật tiến độ thủ công, không có cơ chế tự động liên kết các commit hoặc Pull Request trên GitHub với từng task, dẫn đến tình trạng "báo cáo đã xong nhưng code chưa merge".
-3. **Phân chia khối lượng công việc không minh bạch:** Cuối kỳ thường xảy ra mâu thuẫn nội bộ khi đánh giá điểm thành viên (Peer Review) do thiếu báo cáo chi tiết về số lượng task thực tế và mức độ đóng góp của từng người.
+## 2. Nỗi đau thực tế (Real-world Pain Points)
+Trong quy trình phát triển và kiểm thử phần mềm hiện nay tại các doanh nghiệp vừa và lớn:
+1. **Flaky Test gây lãng phí thời gian khủng khiếp:** Các bộ test tự động (Selenium, Playwright, Cypress) thường xuyên bị fail giả (false failure do network lag, race condition hoặc animation). Đội ngũ QA phải tốn từ 2 - 4 giờ mỗi ngày để chạy lại thủ công (re-run) và điều tra từng log lỗi không thực chất.
+2. **Báo cáo phân mảnh, thiếu liên kết:** Kết quả test nằm rải rác ở nhiều nơi (Jenkins, GitHub Actions, Allure report, Jira ticket). QA Manager gặp khó khăn trong việc tổng hợp nguyên nhân gốc rễ (Root Cause Analysis - RCA).
+3. **Tốn chi phí bảo trì kịch bản test (Test Maintenance Overhead):** Khi UI hoặc API thay đổi nhỏ, hàng loạt script kiểm thử bị gãy. Tester mất nhiều thời gian sửa locator, xpath thay vì tập trung vào nghiệp vụ mới.
 
 ---
 
-## 4. Giải pháp đề xuất
-Xây dựng nền tảng quản lý công việc tinh gọn (Kanban board) kết hợp tự động hóa qua AI:
-- Bảng Kanban trực quan với 3 trạng thái chuẩn (To do, Doing, Done).
-- Gắn thẻ định danh cho từng task (`#task-id`) tự động đồng bộ qua Git Webhook / GitHub Actions.
-- Tự động cảnh báo task trễ hạn hoặc xung đột phân công thông qua AI Assistant.
-- Báo cáo số liệu đóng góp minh bạch hỗ trợ đánh giá công bằng vào cuối đồ án.
+## 3. Giải pháp đề xuất (Proposed Solution)
+Xây dựng nền tảng thông minh với sự hỗ trợ của các Agentic AI:
+1. **AI Failure Classifier & Auto-triage:** Tự động phân loại log test bị gãy dựa trên mô hình LLM. Hệ thống tự động phân biệt giữa bug thực tế của code (Regression Bug) và lỗi do môi trường / flaky test; tự động retry các test case nghi ngờ flaky.
+2. **Tự động đề xuất bản vá kịch bản kiểm thử (Self-healing Test Scripts):** Phân tích DOM changes hoặc API contract schema diff để gợi ý bộ selector hoặc payload mới, giảm 70% thời gian bảo trì test.
+3. **Bảng điều khiển tập trung & Thông báo thông minh:** Cung cấp Dashboard tổng hợp trực quan (Mean Time to Detect, Pass Rate, Flakiness Index), kết nối trực tiếp với Slack / Teams và tự động sinh ticket Jira chi tiết kèm bước tái hiện lỗi.
