@@ -1,50 +1,50 @@
-# AISM - AI-assisted Software Development / Management
+# Lab 01 & Lab 02: Full-Stack Specs & Scaffold - Võ Chiếu Quân
 
-Kho lưu trữ bài tập và đồ án môn học AI-Assisted Software Development (AISD).
-
-## Danh sách thành viên & Nhánh cá nhân
-
-| Thành viên | MSSV / Vai trò | Nhánh GitHub (Branch) | Lab 01 | Lab 02 (M1 Scaffold) |
-| :--- | :--- | :--- | :--- | :--- |
-| **Võ Chiếu Quân** | Product / Tech Lead | [`vochieuquan`](https://github.com/vochieuquan/AISM/tree/vochieuquan) | [`vochieuquan_lab1/`](./vochieuquan_lab1) | [`vochieuquan_lab2/`](./vochieuquan_lab2) |
-| **Ngô Sỹ Gia** | QA / Reviewer | [`ngosygia`](https://github.com/vochieuquan/AISM/tree/ngosygia) | [`ngosygia_lab1/`](./ngosygia_lab1) | [`ngosygia_lab2/`](./ngosygia_lab2) |
+- **Sinh viên:** Võ Chiếu Quân
+- **Môn học:** AI-Assisted Software Development (AISD)
+- **Nhánh Git:** `vochieuquan`
+- **Kho lưu trữ:** [vochieuquan/AISM](https://github.com/vochieuquan/AISM)
 
 ---
 
-## Chi tiết Lab 02 – Context Is Everything: Specs & Agent Context (Milestone M1)
+## 1. Bài nộp Lab 02 (Milestone M1) - Thư mục [`vochieuquan_lab2/`](./vochieuquan_lab2)
 
-Mỗi sinh viên xây dựng độc lập một hệ thống Full-Stack Monorepo (npm workspaces) hoàn chỉnh bao gồm:
-- **`docs/PRD.md`**: Bản đặc tả sản phẩm v1 với 5 User Stories mức **Must** có tiêu chí nghiệm thu dạng **Given / When / Then** kiểm thử được rõ ràng, bảng phân loại MoSCoW và Out-of-scope.
-- **`CLAUDE.md`**: File ngữ cảnh chuẩn hóa 6 mục cho Agent (dưới 150 dòng) định nghĩa commands, coding conventions và quy tắc workflow.
-- **`server/`**: Express + TypeScript + Zod validation + Prisma ORM (SQLite). Cung cấp đầy đủ 5 RESTful endpoints CRUD chuẩn:
-  * `GET /api/<entities>` (Danh sách)
-  * `GET /api/<entities>/:id` (Chi tiết)
-  * `POST /api/<entities>` (Tạo mới, validate zod, 400 error format `{ "error": "..." }`)
-  * `PUT /api/<entities>/:id` (Cập nhật, validate zod)
-  * `DELETE /api/<entities>/:id` (Xóa)
-- **`client/`**: React 18 + Vite + TypeScript. Giao diện trực quan cho phép thêm, sửa, xóa, tìm kiếm/lọc entity và thông báo lỗi validation inline. Cấu hình Vite proxy `/api` tới backend.
-- **`README.md`**: Hướng dẫn quickstart từng bước cho đồng đội mới clone repo về chạy được ngay.
-- **`lab02-notes.md`**: Biên bản phỏng vấn PM ở Part A, bảng MoSCoW, kết quả kiểm thử thủ công 5 thao tác CRUD, và Exit Ticket.
+- **Đề tài:** **AI-Powered QA Orchestration Platform (AISM QA Hub)** - Nền tảng điều phối kiểm thử tập trung tích hợp AI.
+- **Entity cốt lõi (US-01):** `TestCase` (`/api/testcases`).
 
-### Đề tài & Entity chính:
-- **Võ Chiếu Quân (`vochieuquan_lab2`)**:
-  - Đề tài: *AI-Powered QA Orchestration Platform (AISM QA Hub)*
-  - Entity chính: `TestCase` (Endpoint: `/api/testcases`)
-- **Ngô Sỹ Gia (`ngosygia_lab2`)**:
-  - Đề tài: *Student Team Issue & Feature Tracker (IssuePulse)*
-  - Entity chính: `Ticket` (Endpoint: `/api/tickets`)
-
----
-
-## Hướng dẫn chuyển đổi nhánh (Checkout Branch)
-
-```bash
-# Chuyển sang nhánh của Võ Chiếu Quân
-git checkout vochieuquan
-
-# Chuyển sang nhánh của Ngô Sỹ Gia
-git checkout ngosygia
-
-# Quay về nhánh main tổng quan
-git checkout main
+### Cấu trúc Lab 02:
 ```
+vochieuquan_lab2/
+├── docs/
+│   └── PRD.md                     # PRD v1 với 5 Must stories, tiêu chí Given/When/Then, MoSCoW
+├── CLAUDE.md                      # File ngữ cảnh chuẩn 6 mục cho Agent (< 150 dòng)
+├── server/                        # Express + TypeScript + Prisma SQLite + Zod validation
+│   ├── prisma/schema.prisma       # Model TestCase (id, title, description, priority, status, timestamps)
+│   ├── src/schemas/               # Zod validation schema (testcase.schema.ts)
+│   ├── src/routes/                # 5 REST endpoints (/api/testcases)
+│   └── src/index.ts               # Express server entry point
+├── client/                        # React 18 + Vite + TypeScript
+│   ├── src/pages/TestCaseManager.tsx # Giao diện quản lý TestCase với Metrics Cards, bộ lọc, CRUD
+│   ├── src/api/testcase.api.ts    # Fetch API helpers
+│   └── vite.config.ts             # Proxy /api tới http://localhost:3000
+├── README.md                      # Hướng dẫn chi tiết chạy dự án
+└── lab02-notes.md                 # Ghi chép phỏng vấn PM, test manual CRUD, Exit ticket
+```
+
+### Chạy thử Lab 02:
+```bash
+cd vochieuquan_lab2
+npm install
+npm run db:push -w server
+npm run db:seed -w server
+npm run dev
+```
+Client: `http://localhost:5173` | Server API: `http://localhost:3000/api/testcases`
+
+---
+
+## 2. Bài nộp Lab 01 - Thư mục gốc & [`vochieuquan_lab1/`](./vochieuquan_lab1)
+- `lab01-notes.md`: Báo cáo chi tiết Parts A-C, bắt lỗi Hallucination và Exit ticket.
+- `team-board-vague/`: Ứng dụng Vague Prompt (HTML5, Dark Mode, Drag & Drop, Priority selector).
+- `team-board-structured/`: Ứng dụng Structured Prompt chuẩn React + Vite + TS (đúng 5 file trong `src/`).
+- `docs/problem-statement.md`: Milestone M0 Problem Statement.
