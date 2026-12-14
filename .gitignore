@@ -12,6 +12,7 @@ backend/.env.local
 .DS_Store
 .gemini/
 coverage/
+.local/
 
 # Local agent skills (keep out of version control)
 .agent-skills/

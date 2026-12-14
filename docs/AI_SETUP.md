@@ -35,6 +35,26 @@ Tạo JWT secret bằng `node -e "console.log(require('crypto').randomBytes(48).
 
 Không cần seed hoặc migration riêng cho Gemini. Bảng giá nằm trong MongoDB, không nằm trong API key hoặc source: nếu mỗi người có database riêng thì phải tự nhập bảng giá; nếu dùng chung database thử nghiệm thì các thay đổi sẽ ảnh hưởng cả nhóm.
 
+### Khởi động local trên Windows
+
+Nếu đã có MongoDB chạy ở cổng 27017, hoặc đã giải nén bản ZIP MongoDB Community Windows chính thức vào `.local/mongodb`, có thể chạy ở thư mục gốc:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/start-local.ps1
+```
+
+Lệnh này khởi động MongoDB và hai server ở nền nếu cổng tương ứng còn trống, sau đó kiểm tra health API. Mở http://127.0.0.1:3000/estimate. Cần chạy `npm run setup` và cấu hình `.env` trước. Script dùng Node có sẵn trong PATH, không cài MongoDB hay sửa cấu hình Windows. Với MongoDB portable, dữ liệu nằm trong `.local/mongo-data`, log trong `.local`; toàn bộ `.local` đã được Git bỏ qua. Không xóa thư mục dữ liệu nếu còn cần dữ liệu test.
+
+MongoDB portable chỉ lắng nghe `127.0.0.1:27017`, không bật xác thực và dành riêng cho test trên máy cá nhân. Không dùng cấu hình này cho server công khai. Các tiến trình chạy đến khi dừng hoặc tắt máy; sau khi bật máy lại, chạy lại lệnh trên. Nếu log báo cổng đã có ứng dụng khác, kiểm tra tiến trình đang dùng cổng trước khi khởi động.
+
+Để có khoảng giá ngay khi thử AI, sau khi MongoDB đã chạy, có thể nạp 10 loại hoa mẫu:
+
+```powershell
+npm run seed:prices --prefix backend
+```
+
+Lệnh chỉ thêm các tên hoa chưa có, không ghi đè giá đã nhập. Đây là giá giả lập để demo, không phải bảng giá thị trường. Admin thay đổi giá thực tế trong tab Bảng giá hoa.
+
 ## Dùng backend chung / Render
 
 - Người quản lý backend cấu hình `GEMINI_API_KEY` trong Environment của Render, đặt `GEMINI_MODEL=gemini-3.5-flash-lite`, cùng các biến MongoDB và tài khoản admin trong README. Không tải `.env` lên GitHub.
