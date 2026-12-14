@@ -1,0 +1,85 @@
+.flower-scene-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.flower-scene-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.flower-scene-poster {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(74%, 390px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -52%);
+  animation: poster-breathe 5s ease-in-out infinite;
+}
+
+.flower-scene-stage-live .flower-scene-poster {
+  opacity: 0.13;
+  filter: blur(12px);
+}
+
+.poster-stem {
+  position: absolute;
+  top: 49%;
+  left: 50%;
+  width: 15px;
+  height: 47%;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #293d32, #91a071 48%, #394936);
+  transform: translateX(-50%) rotate(-4deg);
+}
+
+.poster-petal {
+  position: absolute;
+  top: 39%;
+  left: 50%;
+  width: 29%;
+  height: 48%;
+  border: 1px solid rgba(255, 230, 213, 0.3);
+  border-radius: 52% 52% 44% 44%;
+  background: linear-gradient(150deg, #edb08d 2%, #a72b49 48%, #57182e 100%);
+  box-shadow: inset -10px -8px 18px rgba(29, 9, 18, 0.38), 0 0 32px rgba(177, 56, 79, 0.24);
+  transform-origin: 50% 88%;
+}
+
+.poster-petal-one { transform: translate(-50%, -82%) rotate(-4deg); }
+.poster-petal-two { transform: translate(-50%, -82%) rotate(68deg); }
+.poster-petal-three { transform: translate(-50%, -82%) rotate(140deg); }
+.poster-petal-four { transform: translate(-50%, -82%) rotate(212deg); }
+.poster-petal-five { transform: translate(-50%, -82%) rotate(284deg); }
+
+.poster-flower-center {
+  position: absolute;
+  top: 31%;
+  left: 50%;
+  width: 17%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 236, 191, 0.66);
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #fff0ad, #c5903e 58%, #704626);
+  box-shadow: 0 0 24px rgba(219, 177, 93, 0.5);
+  transform: translate(-50%, -50%);
+}
+
+@keyframes poster-breathe {
+  0%, 100% { transform: translate(-50%, -52%) rotate(-2deg) scale(0.98); }
+  50% { transform: translate(-50%, -54%) rotate(2deg) scale(1.02); }
+}
+
+@media (max-width: 700px) {
+  .flower-scene-stage { pointer-events: none; }
+  .flower-scene-stage-live .flower-scene-poster { opacity: 0.68; filter: blur(2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flower-scene-poster { animation: none; }
+}
