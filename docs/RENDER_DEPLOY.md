@@ -22,15 +22,15 @@ Database cloud là database riêng, không tự sao chép đơn hàng hoặc d�
 
 ## 2. Tạo Web Service trên Render
 
-`render.yaml` ở nhánh `develop` là cấu hình chuẩn cho demo. Có thể chọn New → Blueprint và dùng repository https://github.com/vochieuquan/AISM với nhánh `develop`.
+`render.yaml` ở nhánh `project` là cấu hình chuẩn cho demo. Có thể chọn New → Blueprint và dùng repository https://github.com/vochieuquan/AISM với nhánh `project`. Nhánh `develop` dành cho tích hợp; phát hành qua PR vào `project` trước khi deploy.
 
 Nếu tạo Web Service thủ công, cấu hình:
 
 | Thuộc tính | Giá trị |
 | --- | --- |
-| Name | `aism-flower-shop-demo` hoặc tên còn trống |
+| Name | `aism-project-demo` hoặc tên còn trống |
 | Repository | `https://github.com/vochieuquan/AISM` |
-| Branch | `develop` |
+| Branch | `project` |
 | Runtime | Node |
 | Region | Singapore |
 | Root Directory | Để trống, dùng thư mục gốc repository |

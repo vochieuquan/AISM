@@ -1,9 +1,9 @@
 services:
   - type: web
-    name: aism-flower-shop-demo
+    name: aism-project-demo
     runtime: node
     repo: https://github.com/vochieuquan/AISM
-    branch: develop
+    branch: project
     region: singapore
     plan: free
     buildCommand: npm run setup && npm run build

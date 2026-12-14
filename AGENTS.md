@@ -2,6 +2,7 @@
 
 - `project` is the stable release branch (the role normally named `main`). Keep its name.
 - `develop` is the integration branch. Start task branches from `develop`.
+- Deploy the shared Render demo from `project`; release tested changes from `develop` before deploying.
 - Use `feature/<name>`, `fix/<name>`, or `chore/<name>` for focused changes.
 - Merge task branches into `develop`; release tested changes from `develop` into `project`.
 - On GitHub, use pull requests and request one teammate review before merging.
