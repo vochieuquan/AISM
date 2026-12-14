@@ -97,7 +97,7 @@ const FlowerEstimate = () => {
             <button className="btn btn-primary estimate-submit" type="submit" disabled={loading || !image}>
               {loading ? <><LoaderCircle className="estimate-spinner" size={18} /> Đang phân tích ảnh...</> : <><Sparkles size={17} /> Phân tích và ước tính</>}
             </button>
-            <p className="estimate-privacy-note">Ảnh chỉ được gửi để phân tích và không lưu vào hồ sơ đơn hàng.</p>
+            <p className="estimate-privacy-note">Ảnh được gửi đến Google Gemini để phân tích, không lưu vào hồ sơ đơn hàng. Với gói miễn phí, Google có thể dùng nội dung để cải thiện sản phẩm. Chỉ tải ảnh hoa, tránh ảnh chứa thông tin cá nhân.</p>
           </form>
 
           <section className="estimate-result-card" aria-live="polite">
