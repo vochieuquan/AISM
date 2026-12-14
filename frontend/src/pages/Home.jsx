@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Search, SlidersHorizontal, Heart, ShieldCheck, Truck, Sparkles } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
 import productCategories from '../data/categories';
@@ -115,6 +115,7 @@ const Home = () => {
               Hoa tươi, hoa sáp, giỏ trái cây và mâm tráp cưới hỏi được thiết kế theo yêu cầu.
             </p>
             <a href="#flower-catalog" className="btn btn-gold hero-cta-btn">Khám phá bộ sưu tập</a>
+            <Link to="/estimate" className="btn btn-outline hero-cta-btn">Ước tính giá bằng ảnh</Link>
           </div>
         </div>
       </section>

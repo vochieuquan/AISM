@@ -43,6 +43,7 @@ const Navbar = ({ onCartOpen }) => {
         <nav className={`nav-menu ${isOpen ? 'open' : ''}`} aria-label="Danh mục cửa hàng">
           <ul className="nav-links">
             <li><Link to="/" className={isActive('/')} onClick={closeMenu}>Trang chủ</Link></li>
+            <li><Link to="/estimate" className={isActive('/estimate')} onClick={closeMenu}>Ước tính giá bó hoa</Link></li>
             {categories.map((category) => (
               <li key={category}>
                 <Link to={{ pathname: '/', search: `?${new URLSearchParams({ category })}` }} onClick={closeMenu}>{category}</Link>

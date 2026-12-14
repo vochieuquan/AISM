@@ -72,6 +72,8 @@ app.get('/api/health', (req, res) => {
 
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/products', require('./routes/products'));
+app.use('/api/flower-prices', require('./routes/flowerPrices'));
+app.use('/api/flower-estimates', require('./routes/flowerEstimates'));
 app.use('/api/orders', require('./routes/orders'));
 app.use('/api/upload', require('./routes/upload'));
 

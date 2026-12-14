@@ -38,6 +38,8 @@ npm run seed --prefix backend
 | `PORT` | Không | Cổng HTTP; mặc định 5000 |
 | `FRONTEND_URL` | Không | Cho phép CORS nếu frontend ở domain khác; nhiều domain phân tách bằng dấu phẩy |
 | `VITE_API_URL` | Không | Đặt trong `frontend/.env` lúc build nếu frontend dùng API ở domain riêng |
+| `OPENAI_API_KEY` | Không | Bật nhận diện ảnh bó hoa bằng OpenAI Responses API; chỉ cấu hình ở máy chủ |
+| `OPENAI_VISION_MODEL` | Không | Model phân tích ảnh; mặc định `gpt-4.1-mini` |
 | `CLOUDINARY_CLOUD_NAME` | Không | Bật tải ảnh sản phẩm lên Cloudinary |
 | `CLOUDINARY_API_KEY` | Không | Bật tải ảnh sản phẩm lên Cloudinary |
 | `CLOUDINARY_API_SECRET` | Không | Bật tải ảnh sản phẩm lên Cloudinary |
@@ -50,6 +52,7 @@ Khi thiếu thông tin Cloudinary, cửa hàng vẫn hoạt động và admin c�
 - Lưu giỏ hàng trên trình duyệt, gửi thông tin giao hàng và tạo đơn. Máy chủ tự xác nhận sản phẩm, tồn kho, số lượng và giá trước khi lưu.
 - Gửi đơn qua Zalo sau khi tạo đơn để cửa hàng xác nhận.
 - Đăng nhập admin, quản lý sản phẩm, tải ảnh, xem đơn và cập nhật trạng thái.
+- Tải ảnh tại `/estimate` để AI nhận diện từng loại hoa và ước tính giá theo bảng giá; admin quản lý khoảng giá từng bông trong tab **Bảng giá hoa**.
 - Health check và SPA fallback cho các URL như `/product/:id` và `/admin`.
 
 ## API chính
@@ -57,5 +60,8 @@ Khi thiếu thông tin Cloudinary, cửa hàng vẫn hoạt động và admin c�
 - `GET /api/health`
 - `GET /api/products`, `GET /api/products/:id`
 - `POST /api/orders`
+- `POST /api/flower-estimates/analyze` (ảnh JPG, PNG hoặc WEBP, tối đa 5 MB)
 - `POST /api/auth/login`, `GET /api/auth/me`
-- Các thao tác quản lý sản phẩm, đơn hàng và upload yêu cầu JWT admin.
+- Các thao tác quản lý sản phẩm, đơn hàng, bảng giá hoa và upload yêu cầu JWT admin.
+
+Khoảng giá được quản lý riêng theo tên hoa và giá thấp/cao trên mỗi bông. Mức tổng tham khảo cộng thêm công thiết kế 15% (đơn giản), 20% (tiêu chuẩn) hoặc 25% (cầu kỳ); hoa chưa có giá được liệt kê rõ và không tính vào tổng. Cần cấu hình `OPENAI_API_KEY` trên backend để bật phân tích ảnh; không đưa khóa này vào biến `VITE_*`.

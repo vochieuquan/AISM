@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import ImageUploader from '../components/ImageUploader';
 import categories from '../data/categories';
 import { apiFetch } from '../lib/api';
+import FlowerPricesPanel from '../components/FlowerPricesPanel';
 
 const AdminDashboard = () => {
   const { isAuthenticated, getAuthHeader, logout } = useAuth();
@@ -61,7 +62,7 @@ const AdminDashboard = () => {
   useEffect(() => {
     if (!isAuthenticated) {
       navigate('/admin/login', { replace: true });
-    } else {
+    } else if (activeTab !== 'prices') {
       // This starts the tab's API request; state updates occur after its response.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       fetchData();
@@ -154,6 +155,11 @@ const AdminDashboard = () => {
     setLoading(true);
     fetchData();
   };
+
+  const handleUnauthorized = useCallback(() => {
+    logout();
+    navigate('/admin/login', { replace: true });
+  }, [logout, navigate]);
 
   const handleDeleteProduct = async (id) => {
     if (!window.confirm('Bạn có chắc chắn muốn xoá mẫu hoa này không?')) return;
@@ -270,6 +276,12 @@ const AdminDashboard = () => {
           >
             Quản Lý Đơn Hàng
           </button>
+          <button
+            onClick={() => changeTab('prices')}
+            className={`tab-btn-dash ${activeTab === 'prices' ? 'active' : ''}`}
+          >
+            Bảng giá hoa
+          </button>
         </div>
 
         {/* Tab content products */}
@@ -338,7 +350,7 @@ const AdminDashboard = () => {
               </div>
             )}
           </div>
-        ) : (
+        ) : activeTab === 'orders' ? (
           /* Tab content orders */
           <div className="tab-pane-orders">
             <div className="panel-actions-row">
@@ -396,6 +408,8 @@ const AdminDashboard = () => {
               </div>
             )}
           </div>
+        ) : (
+          <FlowerPricesPanel getAuthHeader={getAuthHeader} onUnauthorized={handleUnauthorized} />
         )}
       </div>
 

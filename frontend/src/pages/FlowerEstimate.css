@@ -1,0 +1,46 @@
+.flower-estimate-page { min-height: 70vh; padding: 42px 0 88px; }
+.estimate-container { max-width: 1060px; }
+.estimate-back-link { display: inline-flex; align-items: center; gap: 8px; color: var(--color-text-muted); font-size: .88rem; margin-bottom: 28px; }
+.estimate-back-link:hover { color: var(--color-primary); }
+.estimate-intro { max-width: 690px; margin-bottom: 34px; }
+.estimate-eyebrow { display: inline-flex; align-items: center; gap: 7px; color: var(--color-primary-light); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.estimate-intro h1 { margin: 10px 0 8px; font-size: clamp(2.4rem, 5vw, 3.4rem); }
+.estimate-intro p, .estimate-empty-state p { color: var(--color-text-muted); max-width: 600px; }
+.estimate-layout { display: grid; grid-template-columns: minmax(280px, .85fr) minmax(360px, 1.15fr); align-items: start; gap: 24px; }
+.estimate-upload-card, .estimate-result-card { background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 22px; }
+.estimate-dropzone { min-height: 310px; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px dashed #cdbec2; border-radius: var(--radius-md); background: #fcfaf8; cursor: pointer; text-align: center; }
+.estimate-dropzone:hover { border-color: var(--color-primary-light); background: #fffaf9; }
+.estimate-dropzone input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.estimate-upload-placeholder { display: grid; justify-items: center; gap: 9px; padding: 24px; }
+.estimate-upload-placeholder strong { font-size: 1rem; }
+.estimate-upload-placeholder > span:last-child { color: var(--color-text-muted); font-size: .8rem; }
+.estimate-upload-icon, .estimate-empty-icon { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: var(--color-primary); background: #f5e9ed; }
+.estimate-preview { width: 100%; height: 100%; min-height: 310px; max-height: 500px; object-fit: contain; background: #faf7f2; }
+.estimate-selected-file { display: flex; align-items: center; gap: 7px; margin: 10px 0 0; color: var(--color-text-muted); font-size: .8rem; overflow-wrap: anywhere; }
+.estimate-submit { width: 100%; margin-top: 18px; }
+.estimate-submit:disabled { opacity: .58; }
+.estimate-spinner { animation: estimate-spin .9s linear infinite; }
+@keyframes estimate-spin { to { transform: rotate(360deg); } }
+.estimate-privacy-note { color: var(--color-text-muted); font-size: .74rem; text-align: center; margin-top: 12px; }
+.estimate-error { margin-top: 14px; padding: 10px 12px; border-radius: 6px; color: #873c3c; background: var(--color-danger-light); font-size: .86rem; }
+.estimate-result-card { min-height: 394px; }
+.estimate-empty-state { min-height: 350px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 20px 14px; }
+.estimate-empty-state .estimate-empty-icon { margin-bottom: 18px; }
+.estimate-empty-state h2 { margin-bottom: 8px; font-size: 1.55rem; }
+.estimate-empty-state p { font-size: .9rem; }
+.estimate-result-heading { display: flex; align-items: flex-start; gap: 12px; }
+.estimate-success-icon { color: var(--color-success); margin-top: 3px; }
+.estimate-result-heading h2 { margin-top: 4px; color: var(--color-primary); font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.estimate-result-caption { margin: 12px 0 18px; color: var(--color-text-muted); font-size: .83rem; }
+.estimate-flower-list { border-top: 1px solid var(--color-border); }
+.estimate-flower-row { display: flex; justify-content: space-between; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--color-border); }
+.estimate-flower-row > div { display: grid; gap: 3px; }
+.estimate-flower-row span { color: var(--color-text-muted); font-size: .76rem; }
+.estimate-flower-price { text-align: right; }
+.estimate-flower-price strong { font-size: .89rem; }
+.estimate-flower-price .estimate-no-price { color: #a35b29; }
+.estimate-notes { margin-top: 14px; padding: 11px 12px; border-radius: 6px; background: #faf7f2; color: var(--color-text-muted); font-size: .82rem; }
+.estimate-warning { margin-top: 13px; padding: 11px 12px; border-radius: 6px; color: #80541e; background: #fff5df; font-size: .8rem; }
+.estimate-disclaimer { margin-top: 15px; color: var(--color-text-muted); font-size: .75rem; }
+@media (max-width: 760px) { .flower-estimate-page { padding-top: 28px; } .estimate-layout { grid-template-columns: 1fr; } .estimate-dropzone, .estimate-preview { min-height: 250px; } .estimate-result-card { min-height: 270px; } .estimate-empty-state { min-height: 230px; } }
+@media (max-width: 480px) { .estimate-upload-card, .estimate-result-card { padding: 16px; } .estimate-flower-row { flex-direction: column; } .estimate-flower-price { text-align: left; } }
