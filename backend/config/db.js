@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const { isAllowedAdminPassword } = require('./demoAccounts');
 
 const connectDB = async () => {
   const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/flower_shop';
@@ -36,8 +37,8 @@ const connectDB = async () => {
   }
 
   if (adminUsername && adminPassword) {
-    if (adminPassword.length < 12) {
-      throw new Error('ADMIN_PASSWORD must have at least 12 characters.');
+    if (!isAllowedAdminPassword(adminUsername, adminPassword)) {
+      throw new Error('ADMIN_PASSWORD must have at least 12 characters, or use the explicitly enabled demo account.');
     }
 
     let existingAdmin = await User.findOne({ username: adminUsername }).select('+password');

@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
+const { isAllowedAdminPassword } = require('./config/demoAccounts');
 const User = require('./models/User');
 const Product = require('./models/Product');
 
@@ -94,8 +95,8 @@ const seedData = async () => {
   if (!adminUsername || !adminPassword) {
     throw new Error('Set ADMIN_USERNAME and ADMIN_PASSWORD before running the seed command.');
   }
-  if (adminPassword.length < 12) {
-    throw new Error('ADMIN_PASSWORD must have at least 12 characters.');
+  if (!isAllowedAdminPassword(adminUsername, adminPassword)) {
+    throw new Error('ADMIN_PASSWORD must have at least 12 characters, or use the explicitly enabled demo account.');
   }
 
   try {

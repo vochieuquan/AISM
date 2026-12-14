@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Lock, User as UserIcon, Loader2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { apiFetch } from '../lib/api';
 
 const AdminLogin = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [localLoading, setLocalLoading] = useState(false);
+  const [demoAccounts, setDemoAccounts] = useState([]);
   const { login, isAuthenticated, error } = useAuth();
   const navigate = useNavigate();
 
@@ -16,6 +18,15 @@ const AdminLogin = () => {
       navigate('/admin');
     }
   }, [isAuthenticated, navigate]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    apiFetch('/api/auth/demo-accounts', { signal: controller.signal })
+      .then((response) => response.ok ? response.json() : null)
+      .then((data) => { if (data?.success && Array.isArray(data.accounts)) setDemoAccounts(data.accounts); })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -41,6 +52,21 @@ const AdminLogin = () => {
           <p>Đăng nhập hệ thống quản trị cửa hàng hoa</p>
         </div>
 
+        {demoAccounts.length > 0 && (
+          <section className="demo-login-panel" aria-label="Tài khoản demo">
+            <h3>Tài khoản demo</h3>
+            <p>Chọn để điền sẵn, sau đó bấm đăng nhập.</p>
+            {demoAccounts.map((account) => (
+              <button key={account.username} type="button" className="btn btn-outline demo-login-choice" disabled={localLoading}
+                onClick={() => { setUsername(account.username); setPassword(account.password); }}>
+                <strong>Chọn {account.label}</strong>
+                <span>{account.username} / {account.password}</span>
+              </button>
+            ))}
+            <small>Tài khoản có quyền quản trị. Chỉ dùng dữ liệu thử nghiệm.</small>
+          </section>
+        )}
+
         {error && (
           <div className="login-error-alert">
             <p>{error}</p>
@@ -59,6 +85,7 @@ const AdminLogin = () => {
                 id="username"
                 className="form-control padded-left"
                 placeholder="Nhập tài khoản"
+                autoComplete="username"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 required
@@ -77,6 +104,7 @@ const AdminLogin = () => {
                 id="password"
                 className="form-control padded-left"
                 placeholder="Nhập mật khẩu"
+                autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
@@ -101,6 +129,7 @@ const AdminLogin = () => {
         </form>
 
         <div className="login-footer-back">
+          <Link to="/estimate" className="demo-guest-link">Thử AI không cần đăng nhập</Link>
           <a href="/">Quay về cửa hàng hoa</a>
         </div>
       </div>

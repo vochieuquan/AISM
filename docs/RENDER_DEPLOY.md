@@ -10,6 +10,8 @@ Một Render Web Service Free chạy Express và phục vụ frontend React đã
 - Quản lý bảng giá, sản phẩm và đơn hàng: yêu cầu JWT admin.
 - Dự án chưa có chức năng đăng ký/đăng nhập cho khách hàng riêng.
 
+Để nhóm chọn nhanh tài khoản quản trị trên bản demo: thêm `DEMO_LOGIN_ENABLED=true`, đặt `ADMIN_USERNAME=admin` và `ADMIN_PASSWORD=Admin123@` trong Environment rồi deploy. Trang login hiện nút **Chọn Admin demo**. Chỉ bật với dữ liệu thử nghiệm vì tài khoản này được hiển thị công khai và có quyền sửa/xóa dữ liệu. Khi chuyển sang sử dụng riêng, tắt demo và đổi mật khẩu admin sang chuỗi ít nhất 12 ký tự trong cùng lần cập nhật.
+
 ## 1. Tạo database Atlas Free
 
 1. Đăng nhập https://cloud.mongodb.com, tạo hoặc chọn project `AISM`.
