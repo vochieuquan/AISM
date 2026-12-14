@@ -1,13 +1,14 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Search, SlidersHorizontal, Heart, ShieldCheck, Truck, Sparkles } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Search, SlidersHorizontal, Heart, ShieldCheck, Truck, Sparkles } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
 import productCategories from '../data/categories';
 import { apiFetch } from '../lib/api';
+import '../components/FlowerHeroScene.css';
+import './Home.css';
 
 const categories = ['Tất cả', ...productCategories];
-
-const slides = ['/hero-flower-shop-4k.jpg'];
+const FlowerHeroScene = lazy(() => import('../components/FlowerHeroScene'));
 
 const Home = () => {
   const [products, setProducts] = useState([]);
@@ -20,16 +21,8 @@ const Home = () => {
   const [debouncedSearch, setDebouncedSearch] = useState(search.trim());
   const [sort, setSort] = useState('latest');
   const [reloadKey, setReloadKey] = useState(0);
-  const [currentSlide, setCurrentSlide] = useState(0);
   const category = searchParams.get('category') || categories[0];
   const page = Math.max(1, Number(searchParams.get('page')) || 1);
-
-  useEffect(() => {
-    const slideTimer = setInterval(() => {
-      setCurrentSlide((previous) => (previous + 1) % slides.length);
-    }, 5000);
-    return () => clearInterval(slideTimer);
-  }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -98,24 +91,46 @@ const Home = () => {
 
   return (
     <div className="home-page animate-fade-in">
-      <section className="hero-section">
-        {slides.map((slide, index) => (
-          <div
-            key={slide}
-            className={`hero-slide ${currentSlide === index ? 'active' : ''}`}
-            style={{ backgroundImage: `url(${slide})` }}
-          />
-        ))}
-        <div className="hero-bg-overlay" />
-        <div className="container hero-container-flex">
-          <div className="hero-content">
-            <span className="hero-badge"><Sparkles size={16} /> Tiệm hoa tươi</span>
-            <h1 className="hero-title" style={{ fontSize: '3.5rem' }}>Flower Shop</h1>
-            <p className="hero-subtitle">
-              Hoa tươi, hoa sáp, giỏ trái cây và mâm tráp cưới hỏi được thiết kế theo yêu cầu.
+      <section className="hero-section flower-hero-section" aria-labelledby="home-hero-heading">
+        <div className="flower-hero-glow" aria-hidden="true" />
+        <div className="container flower-hero-grid">
+          <div className="flower-hero-copy">
+            <p className="flower-hero-kicker"><Sparkles size={15} /> Tiệm hoa tươi · thiết kế riêng</p>
+            <h1 className="flower-hero-title" id="home-hero-heading">
+              Hoa kể chuyện
+              <span>bằng <em>sắc màu</em></span>
+            </h1>
+            <p className="flower-hero-description">
+              Từ một nhành hoa bạn yêu, florist sẽ kết thành món quà mang dấu ấn riêng cho người nhận.
             </p>
-            <a href="#flower-catalog" className="btn btn-gold hero-cta-btn">Khám phá bộ sưu tập</a>
-            <Link to="/estimate" className="btn btn-outline hero-cta-btn hero-estimate-link">Ước tính giá bằng ảnh</Link>
+            <div className="flower-hero-actions">
+              <a href="#flower-catalog" className="btn btn-gold hero-cta-btn">
+                Khám phá bộ sưu tập <ArrowDownRight size={17} />
+              </a>
+              <Link to="/estimate" className="btn btn-outline hero-cta-btn hero-estimate-link">
+                Ước tính giá bằng ảnh <ArrowUpRight size={16} />
+              </Link>
+            </div>
+            <div className="flower-hero-footnote">
+              <span className="flower-hero-index">FLORILEGIUM <i>—</i> 01</span>
+              <span>Hoa tươi được tuyển chọn mỗi ngày</span>
+            </div>
+          </div>
+
+          <div className="flower-hero-art" role="img" aria-label="Bó hoa 3D tương tác với hoa hồng, hoa màu kem và lá xanh">
+            <div className="flower-hero-orbit flower-hero-orbit-outer" aria-hidden="true" />
+            <div className="flower-hero-orbit flower-hero-orbit-inner" aria-hidden="true" />
+            <div className="flower-hero-art-label" aria-hidden="true">
+              <span>01 / BOTANICAL STUDY</span>
+              <span>DALAT · VIETNAM</span>
+            </div>
+            <Suspense fallback={<div className="flower-scene-stage"><div className="flower-scene-poster" /></div>}>
+              <FlowerHeroScene />
+            </Suspense>
+            <div className="flower-hero-caption">
+              <span className="flower-hero-caption-dot" />
+              <span><strong>Mùa hoa tháng này</strong><small>Được chọn riêng tại tiệm</small></span>
+            </div>
           </div>
         </div>
       </section>
