@@ -7,6 +7,7 @@ const { normalizeFlowerName } = FlowerPrice;
 // Demo prices only. The shop must set its own real prices before taking orders.
 const samplePrices = [
   ['Hoa hồng', 10000, 20000],
+  ['Hoa hồng Ecuador', 40000, 90000],
   ['Hoa tulip', 25000, 45000],
   ['Hoa hướng dương', 15000, 25000],
   ['Hoa cẩm chướng', 8000, 15000],
@@ -16,6 +17,26 @@ const samplePrices = [
   ['Hoa cát tường', 15000, 25000],
   ['Hoa mẫu đơn', 60000, 100000],
   ['Hoa cúc', 5000, 10000],
+  ['Hoa cúc họa mi', 10000, 20000],
+  ['Hoa cúc mẫu đơn', 35000, 70000],
+  ['Hoa cúc ping pong', 10000, 20000],
+  ['Hoa lay ơn', 10000, 20000],
+  ['Hoa mao lương', 30000, 60000],
+  ['Hoa phi yến', 20000, 40000],
+  ['Hoa mõm sói', 15000, 30000],
+  ['Hoa thanh liễu', 20000, 40000],
+  ['Hoa hồng môn', 20000, 45000],
+  ['Hoa lan hồ điệp', 80000, 180000],
+  ['Hoa lan mokara', 15000, 35000],
+  ['Hoa lan vũ nữ', 35000, 75000],
+  ['Hoa rum', 20000, 45000],
+  ['Hoa sen', 15000, 35000],
+  ['Hoa baby', 15000, 35000],
+  ['Hoa salem', 10000, 25000],
+  ['Hoa cúc tana', 15000, 30000],
+  ['Hoa thạch thảo', 10000, 25000],
+  ['Hoa ly kép', 40000, 75000],
+  ['Hoa cúc bất tử', 10000, 20000],
 ];
 
 async function seed() {

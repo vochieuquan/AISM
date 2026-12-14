@@ -7,7 +7,7 @@ import { apiFetch } from '../lib/api';
 
 const categories = ['Tất cả', ...productCategories];
 
-const slides = ['/cover.jpg', '/cover2.jpg'];
+const slides = ['/hero-flower-shop-4k.jpg'];
 
 const Home = () => {
   const [products, setProducts] = useState([]);
