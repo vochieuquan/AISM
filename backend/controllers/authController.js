@@ -1,5 +1,11 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+const { getPublicDemoAccounts } = require('../config/demoAccounts');
+
+const getDemoAccounts = (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  return res.json({ success: true, accounts: getPublicDemoAccounts() });
+};
 
 // Helper to generate JWT token
 const generateToken = (id) => {
@@ -57,6 +63,7 @@ const getMe = async (req, res) => {
 };
 
 module.exports = {
+  getDemoAccounts,
   login,
   getMe,
 };
