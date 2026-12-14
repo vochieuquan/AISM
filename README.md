@@ -16,6 +16,8 @@ npm run dev
 
 ## Deploy trên Render
 
+Demo nhóm dùng frontend + backend chung một Render Web Service Free, database Atlas Free và Gemini key chỉ ở backend. Xem [hướng dẫn deploy demo](docs/RENDER_DEPLOY.md). Trang `/estimate` cho phép guest test, không cần đăng nhập.
+
 1. Đưa repository lên GitHub và tạo Web Service mới trên Render, chọn Blueprint để Render đọc `render.yaml`.
 2. Cấp `MONGODB_URI` trỏ tới MongoDB Atlas. Cho phép kết nối từ Render trong Network Access của Atlas.
 3. Điền `ADMIN_USERNAME` và `ADMIN_PASSWORD` khi Render yêu cầu. Render tự tạo `JWT_SECRET` an toàn.
@@ -38,8 +40,8 @@ npm run seed --prefix backend
 | `PORT` | Không | Cổng HTTP; mặc định 5000 |
 | `FRONTEND_URL` | Không | Cho phép CORS nếu frontend ở domain khác; nhiều domain phân tách bằng dấu phẩy |
 | `VITE_API_URL` | Không | Đặt trong `frontend/.env` lúc build nếu frontend dùng API ở domain riêng |
-| `OPENAI_API_KEY` | Không | Bật nhận diện ảnh bó hoa bằng OpenAI Responses API; chỉ cấu hình ở máy chủ |
-| `OPENAI_VISION_MODEL` | Không | Model phân tích ảnh; mặc định `gpt-4.1-mini` |
+| `GEMINI_API_KEY` | Không | Bật nhận diện ảnh bó hoa qua Google Gemini; chỉ cấu hình ở máy chủ |
+| `GEMINI_MODEL` | Không | Model phân tích ảnh; mặc định `gemini-3.5-flash-lite` |
 | `CLOUDINARY_CLOUD_NAME` | Không | Bật tải ảnh sản phẩm lên Cloudinary |
 | `CLOUDINARY_API_KEY` | Không | Bật tải ảnh sản phẩm lên Cloudinary |
 | `CLOUDINARY_API_SECRET` | Không | Bật tải ảnh sản phẩm lên Cloudinary |
@@ -64,4 +66,14 @@ Khi thiếu thông tin Cloudinary, cửa hàng vẫn hoạt động và admin c�
 - `POST /api/auth/login`, `GET /api/auth/me`
 - Các thao tác quản lý sản phẩm, đơn hàng, bảng giá hoa và upload yêu cầu JWT admin.
 
-Khoảng giá được quản lý riêng theo tên hoa và giá thấp/cao trên mỗi bông. Mức tổng tham khảo cộng thêm công thiết kế 15% (đơn giản), 20% (tiêu chuẩn) hoặc 25% (cầu kỳ); hoa chưa có giá được liệt kê rõ và không tính vào tổng. Cần cấu hình `OPENAI_API_KEY` trên backend để bật phân tích ảnh; không đưa khóa này vào biến `VITE_*`.
+Khoảng giá được quản lý riêng theo tên hoa và giá thấp/cao trên mỗi bông. Mức tổng tham khảo cộng thêm công thiết kế 15% (đơn giản), 20% (tiêu chuẩn) hoặc 25% (cầu kỳ); hoa chưa có giá được liệt kê rõ và không tính vào tổng. Cần cấu hình `GEMINI_API_KEY` trên backend để bật phân tích ảnh; không đưa khóa này vào biến `VITE_*`.
+
+## Chạy AI và chia sẻ cho thành viên
+
+Mỗi thành viên lấy source từ nhánh `develop` và làm theo [hướng dẫn thiết lập AI](docs/AI_SETUP.md). Chia sẻ source và `backend/.env.example`; không gửi `.env` thật hoặc API key qua Git. Mỗi người có thể dùng khóa Gemini riêng, hoặc dùng chung backend đã deploy để frontend không cần giữ khóa.
+
+Kiểm thử backend không gọi API thật, không cần khóa hoặc MongoDB:
+
+```powershell
+npm test --prefix backend
+```

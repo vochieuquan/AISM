@@ -4,9 +4,11 @@
   "description": "Express backend for Flower Shop",
   "main": "server.js",
   "scripts": {
+    "test": "node --test",
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "seed": "node seed.js"
+    "seed": "node seed.js",
+    "seed:prices": "node scripts/seed-flower-prices.js"
   },
   "engines": {
     "node": ">=20.19.0"

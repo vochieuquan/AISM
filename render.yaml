@@ -1,11 +1,14 @@
 services:
   - type: web
-    name: flower-shop
+    name: aism-flower-shop-demo
     runtime: node
+    repo: https://github.com/vochieuquan/AISM
+    branch: develop
     region: singapore
     plan: free
     buildCommand: npm run setup && npm run build
-    startCommand: npm start
+    # Demo prices are inserted only when missing; existing prices are preserved.
+    startCommand: npm run seed:prices --prefix backend && npm start
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
@@ -18,5 +21,7 @@ services:
         sync: false
       - key: ADMIN_PASSWORD
         sync: false
-      - key: OPENAI_API_KEY
+      - key: GEMINI_API_KEY
         sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
