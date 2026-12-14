@@ -115,7 +115,7 @@ const Home = () => {
               Hoa tươi, hoa sáp, giỏ trái cây và mâm tráp cưới hỏi được thiết kế theo yêu cầu.
             </p>
             <a href="#flower-catalog" className="btn btn-gold hero-cta-btn">Khám phá bộ sưu tập</a>
-            <Link to="/estimate" className="btn btn-outline hero-cta-btn">Ước tính giá bằng ảnh</Link>
+            <Link to="/estimate" className="btn btn-outline hero-cta-btn hero-estimate-link">Ước tính giá bằng ảnh</Link>
           </div>
         </div>
       </section>

@@ -21,7 +21,12 @@ const Navbar = ({ onCartOpen }) => {
   }, []);
 
   const closeMenu = () => setIsOpen(false);
+  const closeCategoryMenu = (event) => {
+    closeMenu();
+    event.currentTarget.closest('.nav-category-menu')?.removeAttribute('open');
+  };
   const isActive = (path) => location.pathname === path ? 'active' : '';
+  const hasSelectedCategory = location.pathname === '/' && new URLSearchParams(location.search).has('category');
   const handleLogout = () => {
     logout();
     closeMenu();
@@ -44,11 +49,18 @@ const Navbar = ({ onCartOpen }) => {
           <ul className="nav-links">
             <li><Link to="/" className={isActive('/')} onClick={closeMenu}>Trang chủ</Link></li>
             <li><Link to="/estimate" className={isActive('/estimate')} onClick={closeMenu}>Ước tính giá bó hoa</Link></li>
-            {categories.map((category) => (
-              <li key={category}>
-                <Link to={{ pathname: '/', search: `?${new URLSearchParams({ category })}` }} onClick={closeMenu}>{category}</Link>
-              </li>
-            ))}
+            <li className="nav-categories-item">
+              <details className="nav-category-menu">
+                <summary className={hasSelectedCategory ? 'active' : ''}>Danh mục hoa</summary>
+                <ul className="nav-category-list">
+                  {categories.map((category) => (
+                    <li key={category}>
+                      <Link to={{ pathname: '/', search: `?${new URLSearchParams({ category })}` }} onClick={closeCategoryMenu}>{category}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </li>
             <li>
               <Link to={isAuthenticated ? '/admin' : '/admin/login'} className={`admin-link-nav ${isActive('/admin')}`} onClick={closeMenu}>
                 {isAuthenticated ? 'Quản trị' : 'Đăng nhập quản trị'}
