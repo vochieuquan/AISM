@@ -16,6 +16,8 @@ npm run dev
 
 ## Deploy trên Render
 
+Demo nhóm dùng frontend + backend chung một Render Web Service Free, database Atlas Free và Gemini key chỉ ở backend. Xem [hướng dẫn deploy demo](docs/RENDER_DEPLOY.md). Trang `/estimate` cho phép guest test, không cần đăng nhập.
+
 1. Đưa repository lên GitHub và tạo Web Service mới trên Render, chọn Blueprint để Render đọc `render.yaml`.
 2. Cấp `MONGODB_URI` trỏ tới MongoDB Atlas. Cho phép kết nối từ Render trong Network Access của Atlas.
 3. Điền `ADMIN_USERNAME` và `ADMIN_PASSWORD` khi Render yêu cầu. Render tự tạo `JWT_SECRET` an toàn.
