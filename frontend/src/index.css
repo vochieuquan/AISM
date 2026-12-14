@@ -1604,6 +1604,20 @@ img {
   margin-bottom: 20px;
 }
 
+.demo-login-panel {
+  padding: 16px;
+  margin-bottom: 22px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-cream);
+}
+
+.demo-login-panel h3 { font-size: 1rem; margin-bottom: 6px; }
+.demo-login-panel p, .demo-login-panel small { color: var(--color-text-muted); font-size: 0.8rem; }
+.demo-login-choice { display: flex; flex-direction: column; gap: 4px; width: 100%; margin: 12px 0; white-space: normal; }
+.demo-login-choice span { font-size: 0.8rem; font-weight: 400; overflow-wrap: anywhere; text-transform: none; }
+.demo-guest-link { display: block; margin-bottom: 12px; }
+
 .input-with-icon-wrapper {
   position: relative;
 }

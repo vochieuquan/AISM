@@ -37,6 +37,7 @@ npm run seed --prefix backend
 | `JWT_SECRET` | Có khi deploy, ít nhất 32 ký tự | Ký phiên đăng nhập quản trị |
 | `ADMIN_USERNAME` | Có khi deploy | Tên tài khoản quản trị |
 | `ADMIN_PASSWORD` | Có khi deploy, ít nhất 12 ký tự | Mật khẩu quản trị |
+| `DEMO_LOGIN_ENABLED` | Không, mặc định `false` | Bật nút chọn tài khoản demo khi cấu hình `admin` / `Admin123@` |
 | `PORT` | Không | Cổng HTTP; mặc định 5000 |
 | `FRONTEND_URL` | Không | Cho phép CORS nếu frontend ở domain khác; nhiều domain phân tách bằng dấu phẩy |
 | `VITE_API_URL` | Không | Đặt trong `frontend/.env` lúc build nếu frontend dùng API ở domain riêng |
@@ -47,6 +48,12 @@ npm run seed --prefix backend
 | `CLOUDINARY_API_SECRET` | Không | Bật tải ảnh sản phẩm lên Cloudinary |
 
 Khi thiếu thông tin Cloudinary, cửa hàng vẫn hoạt động và admin có thể nhập URL HTTPS cho ảnh sản phẩm. Không commit file `.env` hoặc đưa bí mật vào biến `VITE_*`.
+
+## Tài khoản demo
+
+Trên môi trường chỉ dùng để thử nghiệm, đặt `DEMO_LOGIN_ENABLED=true`, `ADMIN_USERNAME=admin` và `ADMIN_PASSWORD=Admin123@`. Backend đồng bộ tài khoản khi khởi động; trang `/admin/login` hiện nút **Chọn Admin demo** để điền sẵn tài khoản. Đây là thông tin công khai có toàn quyền quản trị dữ liệu demo. Hệ thống hiện chỉ có admin và guest; guest có thể thử AI tại `/estimate` mà không cần đăng nhập.
+
+Tính năng mặc định tắt và không bao giờ công khai mật khẩu admin riêng do người dùng cấu hình. Khi tắt demo, đồng thời đổi `ADMIN_PASSWORD` sang mật khẩu riêng ít nhất 12 ký tự rồi deploy lại. Khóa Gemini và mật khẩu database không được hiển thị trong trang demo.
 
 ## Các luồng MVP
 

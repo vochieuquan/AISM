@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
+const { isAllowedAdminPassword } = require('../config/demoAccounts');
 
 const userSchema = new mongoose.Schema(
   {
@@ -14,7 +15,10 @@ const userSchema = new mongoose.Schema(
     password: {
       type: String,
       required: [true, 'Vui lòng cung cấp mật khẩu'],
-      minlength: 12,
+      validate: {
+        validator(value) { return isAllowedAdminPassword(this.username, value); },
+        message: 'Mật khẩu cần ít nhất 12 ký tự, hoặc dùng tài khoản demo đã được bật.',
+      },
       select: false,
     },
   },
